@@ -9,6 +9,7 @@ A React + TypeScript admin frontend for the existing Spring Boot Property Manage
 - Demo users can view the Users table but cannot add, edit, or delete users. They can manage units, unit types, and residents.
 - Uses a responsive navy-and-blue interface with Inter body text and Manrope headings.
 - The login page identifies the app as Test Version 1.1 and links to the maintainer's GitHub profile.
+- Includes a Vercel SPA rewrite so direct navigation and refreshes on React Router pages load correctly.
 
 ## Requirements
 
