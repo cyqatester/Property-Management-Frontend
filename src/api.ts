@@ -25,16 +25,30 @@ export function errorMessage(error: unknown): string {
   return 'Something went wrong. Please try again.'
 }
 
+function persistLogin(data: LoginResponse, fallbackUsername: string) {
+  const token = data.accessToken || data.token
+  if (!token) throw new Error('Login response did not contain accessToken or token. Check the backend response format.')
+  localStorage.setItem('pms_token', token)
+  localStorage.setItem('pms_username', data.username || fallbackUsername)
+  localStorage.setItem('pms_role', data.role === 'DEMO' ? 'DEMO' : 'ADMIN')
+}
+
 export const authApi = {
   login: async (username: string, password: string) => {
     const { data } = await api.post<LoginResponse>('/auth/login', { username, password })
-    const token = data.accessToken || data.token
-    if (!token) throw new Error('Login response did not contain accessToken or token. Check the backend response format.')
-    localStorage.setItem('pms_token', token)
-    localStorage.setItem('pms_username', data.username || username)
+    persistLogin(data, username)
     return data
   },
-  logout: () => { localStorage.removeItem('pms_token'); localStorage.removeItem('pms_username') },
+  demoLogin: async () => {
+    const { data } = await api.post<LoginResponse>('/auth/demo')
+    persistLogin(data, 'demo')
+    return data
+  },
+  logout: () => {
+    localStorage.removeItem('pms_token')
+    localStorage.removeItem('pms_username')
+    localStorage.removeItem('pms_role')
+  },
 }
 
 type ListParams = { search?: string; page?: number; size?: number }

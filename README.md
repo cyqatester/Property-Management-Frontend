@@ -2,6 +2,14 @@
 
 A React + TypeScript admin frontend for the existing Spring Boot Property Management API.
 
+## Highlights
+
+- The Overview page is the post-login landing page. It shows live totals for users, units, unit types, and residents; each card links to its table.
+- Search terms and pagination are kept independently for each table.
+- Demo users can view the Users table but cannot add, edit, or delete users. They can manage units, unit types, and residents.
+- Uses a responsive navy-and-blue interface with Inter body text and Manrope headings.
+- The login page identifies the app as Test Version 1.1 and links to the maintainer's GitHub profile.
+
 ## Requirements
 
 - Node.js 20+
@@ -35,16 +43,18 @@ VITE_API_BASE_URL=http://localhost:8080/api/v1
 This project uses the endpoints documented in the backend README:
 
 - `POST /auth/login`
-- `GET, POST /users`; `PUT, DELETE /users/{id}`
+- `POST /auth/demo` (optional restricted demo access)
+- `GET /users` (ADMIN and DEMO); `POST /users`; `PUT, DELETE /users/{id}` (ADMIN only)
 - `GET, POST /units`; `PUT, DELETE /units/{id}`; `GET /units/options?search=...`
 - `GET, POST /unit-types`; `PUT, DELETE /unit-types/{id}`; `GET /unit-types/options`
 - `GET, POST /residents`; `PUT, DELETE /residents/{id}`
 
-List endpoints are called with `search`, zero-based `page`, and `size=10`. A bearer token is stored in browser local storage and attached to business API requests.
+List endpoints are called with `search`, zero-based `page`, and a page size. Table views use `size=10`; the Overview totals request only one row per list and reads `totalElements`. A bearer token is stored in browser local storage and attached to business API requests.
 
 ## Important backend contract notes
 
 - Login expects `{ "username": "...", "password": "..." }`. The UI accepts either `accessToken` or `token` in the login response. If your backend returns a differently named token property, adjust `authApi.login` in `src/api.ts`.
+- The Quick Demo Test User button calls `/auth/demo`; enable and seed the optional demo role in the backend before using it. Demo users can view the Users table read-only and manage units, unit types, and residents.
 - Unit and resident request bodies follow the backend README examples: `{ name, unitTypeId }` and `{ firstName, lastName, contactNo, email, unitId }`.
 - The unit type options endpoint is expected to return an array of `{ id, name }`; the unit options endpoint is expected to return an array of units with `{ id, name }`. Adjust the response adapters if your backend wraps these arrays.
 - The Units dashboard displays a unit type name from `unitTypeName`, `unitType.name`, or a lookup of `unitTypeId` against the unit type options.
@@ -52,7 +62,8 @@ List endpoints are called with `search`, zero-based `page`, and `size=10`. A bea
 - In the Users dashboard, the signed-in admin cannot delete their own account, and the `superadmin` account cannot be deleted. The username of the signed-in account and the `superadmin` username cannot be changed; other admins can change another admin's username. First and last names remain editable, including for the signed-in admin and `superadmin`.
 - These account protections are enforced in the frontend only. The backend remains the authoritative security boundary and must enforce the same restrictions.
 - The backend README states that unit owner is derived from the first resident assigned to the unit. This frontend displays the `owner` / `ownerName` field if supplied by the backend; confirm the actual list DTO field name and adapt the table if it differs.
-- Admin-only access is enforced by the backend. The frontend hides pages until a valid login token is present, but client-side checks are not a substitute for server-side authorization.
+- A valid login token is required to access the frontend. The backend enforces role permissions; client-side checks are not a substitute for server-side authorization.
+- Demo access is restricted by backend endpoint authorization; Users are GET-only for the demo role, while all user-management writes remain admin-only.
 
 ## Build
 
