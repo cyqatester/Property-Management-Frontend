@@ -71,6 +71,10 @@ List endpoints are called with `search`, zero-based `page`, and a page size. Tab
 npm run build
 ```
 
+## Deploy to Render
+
+Create a Static Site from this repository (or its frontend directory). The included `render.yaml` builds the Vite app from `dist` and rewrites requests to `index.html`, so refreshing client-side routes such as `/units` loads the React app instead of returning a host-level 404.
+
 ## Troubleshooting
 
 - `401`: sign in again; the token may have expired.

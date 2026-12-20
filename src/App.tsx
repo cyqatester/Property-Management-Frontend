@@ -18,14 +18,16 @@ function Protected({ children }: { children: ReactNode }) {
 }
 function Shell({ children }: { children: ReactNode }) {
   const location = useLocation()
-  const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
   const isDemo = localStorage.getItem('pms_role') === 'DEMO'
   const active = location.pathname === '/'
     ? 'overview'
     : nav.find(n => location.pathname.includes(n.key))?.key
   const title = nav.find(n => n.key === active)?.label || 'Overview'
-  const logout = () => { authApi.logout(); navigate('/login') }
+  const logout = () => {
+    authApi.logout()
+    window.location.replace('/login')
+  }
   return <div className="app-shell">
     <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
       <div className="brand"><div className="brand-mark"><Building2 size={21}/></div><div><strong>Haven</strong><span>PROPERTY MANAGEMENT</span></div><button className="icon-btn mobile-close" onClick={() => setMobileOpen(false)}><X size={18}/></button></div>
