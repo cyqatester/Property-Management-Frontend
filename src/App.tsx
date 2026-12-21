@@ -49,6 +49,7 @@ function Login() {
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [showBackendNotice, setShowBackendNotice] = useState(true)
   async function submit(e: FormEvent) {
     e.preventDefault(); setBusy(true); setError('')
     try {
@@ -65,6 +66,15 @@ function Login() {
     finally { setBusy(false) }
   }
   return <div className="login-page">
+    {showBackendNotice && <div className="modal-backdrop backend-notice-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setShowBackendNotice(false) }}>
+      <div className="backend-notice-modal" role="dialog" aria-modal="true" aria-labelledby="backend-notice-title">
+        <button type="button" className="icon-btn backend-notice-close" onClick={() => setShowBackendNotice(false)} aria-label="Close notice"><X size={18}/></button>
+        <div className="backend-notice-icon"><ShieldCheck size={23}/></div>
+        <h2 id="backend-notice-title">Before you log in</h2>
+        <p><strong>Note:</strong> The backend runs on Render's free tier and may take up to 1 minute to wake up after inactivity. Please wait while the service starts before trying to log in again. Thank you for your patience!</p>
+        <button type="button" className="btn primary full" onClick={() => setShowBackendNotice(false)}>Got it</button>
+      </div>
+    </div>}
     <div className="login-panel">
       <div className="login-brand"><div className="brand-mark"><Building2 size={23}/></div><div><strong>Haven</strong><span>PROPERTY MANAGEMENT</span></div></div>
       <div className="login-intro"><span className="eyebrow">ADMIN PORTAL | TEST VERSION 1.1</span><h1>Welcome back</h1><p>Sign in to manage your properties, units, and residents.</p></div>

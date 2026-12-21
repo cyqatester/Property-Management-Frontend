@@ -507,6 +507,54 @@ td b { color: var(--ink); font-weight: 700; }
 .confirm-dialog .modal-actions { justify-content: center; }
 .mobile-menu, .mobile-close, .mobile-scrim { display: none; }
 
+.backend-notice-backdrop { z-index: 60; }
+.backend-notice-modal {
+  position: relative;
+  width: min(100%, 470px);
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: 0 22px 70px rgb(25 45 64 / 26%);
+  padding: 30px;
+  text-align: center;
+}
+.backend-notice-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #8193a5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.backend-notice-close:hover { background: #edf3f8; }
+.backend-notice-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e8f1f8;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+}
+.backend-notice-modal h2 {
+  font: 700 22px 'Manrope', sans-serif;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.backend-notice-modal p {
+  margin: 0 0 20px;
+  color: #667991;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.backend-notice-modal p strong { color: var(--ink); }
+.backend-notice-modal .btn { margin: 0; }
+
 .login-page {
   min-height: 100vh;
   display: grid;
