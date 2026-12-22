@@ -71,7 +71,7 @@ function Login() {
         <button type="button" className="icon-btn backend-notice-close" onClick={() => setShowBackendNotice(false)} aria-label="Close notice"><X size={18}/></button>
         <div className="backend-notice-icon"><ShieldCheck size={23}/></div>
         <h2 id="backend-notice-title">Before you log in</h2>
-        <p><strong>Note:</strong> The backend runs on Render's free tier and may take up to 1 minute to wake up after inactivity. Please wait while the service starts before trying to log in again. Thank you for your patience!</p>
+        <p><strong>Note:</strong> The backend runs on Render's free tier and may take up to 2 minutes to wake up after inactivity. Please wait while the service starts before trying to log in again. Thank you for your patience!</p>
         <button type="button" className="btn primary full" onClick={() => setShowBackendNotice(false)}>Got it</button>
       </div>
     </div>}
